@@ -1,5 +1,19 @@
 # appleTV Plugin – Release Notes
 
+## 1.8.9
+
+pyatv updated to **`0.18.0.post3`** ([Ghawken/pyatv – `indigo`](https://github.com/Ghawken/pyatv/tree/indigo)): seven more pending upstream fixes. Full test suite: 1379 passed.
+
+| Improvement | What it means for you | Upstream PR |
+|---|---|---|
+| **tvOS 27.2: app and play state no longer blank** | Since tvOS 27.2, Apple TVs stopped sending the message pyatv used to identify the active app. Apps showed as idle with no app name, even while playing. | [#2953](https://github.com/postlund/pyatv/pull/2953) |
+| **Companion command timeouts fixed** | Some command IDs were encoded in a way tvOS misread, so its replies didn't match and commands timed out, sometimes over 100 in a row. | [#2957](https://github.com/postlund/pyatv/pull/2957) |
+| **Artwork fixed for Apple Music over AirPlay** | Apple's image server started rejecting the artwork URLs pyatv requested, so artwork came back empty. | [#2954](https://github.com/postlund/pyatv/pull/2954) |
+| **Works with srptools 2.0** | srptools 2.0 broke PIN pairing. The plugin pins srptools 1.0.1, so it wasn't affected, but pyatv now works with both. | [#2947](https://github.com/postlund/pyatv/pull/2947) |
+| **HomePod Mini (2nd generation) recognised** | `AudioAccessory11,1` now shows as "HomePod Mini (gen 2)" instead of Unknown. | [#2962](https://github.com/postlund/pyatv/pull/2962) |
+| **Apple HomeView supported** | `HomeAccessory17,1` is recognised, and remote control is allowed once paired. | [#2952](https://github.com/postlund/pyatv/pull/2952) |
+| **Better diagnostics for silent connections** | With debug logging on, closing a connection now logs how long ago the device last sent anything. | [#2961](https://github.com/postlund/pyatv/pull/2961) |
+
 ## 1.8.6 – 1.8.8
 
 Support for the new **Apple TV 4K (4th generation)** and **tvOS 27**, a much more reliable connection layer, and an easy way to replace an Apple TV.

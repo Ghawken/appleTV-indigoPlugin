@@ -1,7 +1,7 @@
 homekitlink_ffmpeg
 # pyatv from Ghawken/pyatv 'indigo' branch = upstream 0.18.0 + open upstream PRs (tvOS 27 pairing etc.)
 # See INDIGO_FORK.md in that branch for the PR list.
-pyatv @ git+https://github.com/Ghawken/pyatv.git@f3e10a156e77b499f15935437d3eb855983dffce
+pyatv @ git+https://github.com/Ghawken/pyatv.git@c22290bba4ef3c3e93640100c9fb1338a8a42479
 aiohttp==3.13.5
 async-timeout==5.0.1;python_version<'3.11'
 cryptography<49; sys_platform == "darwin" and platform_machine == "x86_64"

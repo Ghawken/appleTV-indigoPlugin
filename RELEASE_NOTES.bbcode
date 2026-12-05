@@ -1,3 +1,19 @@
+[b][size=150]appleTV Plugin 1.8.9[/size][/b]
+
+pyatv updated to [b]0.18.0.post3[/b] ([url=https://github.com/Ghawken/pyatv/tree/indigo]Ghawken/pyatv indigo branch[/url]): seven more pending upstream fixes, full test suite passing (1379).
+
+[list]
+[*][b]tvOS 27.2: app and play state no longer blank[/b]: apps showed as idle with no app name, even while playing. [url=https://github.com/postlund/pyatv/pull/2953]#2953[/url]
+[*][b]Companion command timeouts fixed[/b]: some command IDs were misread by tvOS, so commands timed out, sometimes over 100 in a row. [url=https://github.com/postlund/pyatv/pull/2957]#2957[/url]
+[*][b]Artwork fixed for Apple Music over AirPlay[/b]: Apple's image server started rejecting pyatv's artwork URLs. [url=https://github.com/postlund/pyatv/pull/2954]#2954[/url]
+[*][b]Works with srptools 2.0[/b] (the plugin pins 1.0.1, so it wasn't affected). [url=https://github.com/postlund/pyatv/pull/2947]#2947[/url]
+[*][b]HomePod Mini (2nd generation) recognised[/b]. [url=https://github.com/postlund/pyatv/pull/2962]#2962[/url]
+[*][b]Apple HomeView supported[/b]: recognised, with remote control once paired. [url=https://github.com/postlund/pyatv/pull/2952]#2952[/url]
+[*][b]Better diagnostics[/b]: with debug logging on, closing a connection logs how long ago the device last sent anything. [url=https://github.com/postlund/pyatv/pull/2961]#2961[/url]
+[/list]
+
+[b]────────────────────────────────────────[/b]
+
 [b][size=150]appleTV Plugin 1.8.8[/size][/b]
 [i]Apple TV 4K (4th gen) & tvOS 27 support, a more reliable connection layer, and easy Apple TV replacement[/i]
 
