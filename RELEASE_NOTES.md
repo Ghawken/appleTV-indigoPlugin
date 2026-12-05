@@ -2,6 +2,9 @@
 
 ## 1.8.9
 
+> **Major fix for tvOS 27.2. Recommended for everyone on tvOS 27.2 or later.**
+> Since tvOS 27.2, Apple TVs stopped sending the message pyatv used to identify the active app. Every now-playing update was dropped: the app name was blank, and the play state stayed `Idle` while playing, so play/pause triggers stopped firing. 1.8.9 fixes this, and no re-pairing is needed.
+
 pyatv updated to **`0.18.0.post3`** ([Ghawken/pyatv – `indigo`](https://github.com/Ghawken/pyatv/tree/indigo)): seven more pending upstream fixes. Full test suite: 1379 passed.
 
 | Improvement | What it means for you | Upstream PR |

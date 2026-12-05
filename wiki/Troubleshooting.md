@@ -60,6 +60,40 @@ Return the level to `Informational` (20) when done.
 
 ---
 
+### tvOS 27.2 — app and play state always blank / Idle
+
+**Symptom:** After updating the Apple TV to tvOS 27.2, the device connects, but `currentlyPlaying_App` is blank and the play state stays `Idle` even while something is playing. Triggers on play/pause stop firing.
+
+**Cause:** tvOS 27.2 stopped sending the message pyatv used to identify the active app, so every now-playing update was dropped.
+
+**Fix:** Update the plugin to **1.8.9 or later**, which includes pyatv PR [#2953](https://github.com/postlund/pyatv/pull/2953). No re-pairing is needed.
+
+---
+
+### Replaced an Apple TV — new unit not recognised
+
+**Symptom:** You swapped in a new Apple TV (often on the same IP address). The Indigo device keeps saying `Connection Failed. Retrying…`, and **Start Connection** does nothing.
+
+**Cause:** The Indigo device stores the old Apple TV's identifier and pairing credentials. The new unit has a different identifier, so the plugin keeps looking for the old one.
+
+**Fix (1.8.6+):**
+1. Open the device → **Edit Device Settings**
+2. Press **Reset Device**
+3. Press **Start Connection**, enter the PIN shown on the TV, press **Submit PinCode**
+4. Press **Save**
+
+---
+
+### Connection keeps dropping and reconnecting every few seconds after re-pairing
+
+**Symptom:** After pairing (especially pairing more than once), the log repeats `Connection to appleTV - <name> closed.` followed by `successfully connected`, over and over.
+
+**Cause:** Versions before 1.8.7 could leave an orphaned connection from the earlier pairing running in the background. The two connections knock each other off.
+
+**Fix:** Restart the plugin (Plugins → appleTV Plugin → Reload). 1.8.7 and later prevent this from happening.
+
+---
+
 ### Speak Announcement fails — CalledProcessError
 
 **Symptom:** Event Log says "Have you run the UnQuarantine terminal Command?"

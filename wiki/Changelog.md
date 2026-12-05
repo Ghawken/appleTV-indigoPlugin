@@ -6,6 +6,56 @@ Full release history is also available on [GitHub Releases](https://github.com/G
 
 ---
 
+## 1.8.9 — 2026-12-06
+
+**Major fix for tvOS 27.2.** Recommended for everyone running tvOS 27.2 or later.
+
+- pyatv updated to `0.18.0.post3` from [Ghawken/pyatv – `indigo` branch](https://github.com/Ghawken/pyatv/tree/indigo)
+  - **PR [#2953](https://github.com/postlund/pyatv/pull/2953) – tvOS 27.2 now-playing:** since tvOS 27.2, Apple TVs no longer send the message pyatv used to identify the active app. Every play-state update was dropped, so devices looked idle with no app name even while playing. pyatv now takes the active app from the now-playing player instead
+  - **PR [#2957](https://github.com/postlund/pyatv/pull/2957):** fixes Companion command timeouts caused by command IDs that tvOS misread (sometimes over 100 failures in a row)
+  - **PR [#2954](https://github.com/postlund/pyatv/pull/2954):** artwork fixed for Apple Music over AirPlay, after Apple's image server started rejecting pyatv's artwork URLs
+  - **PR [#2947](https://github.com/postlund/pyatv/pull/2947):** works with srptools 2.0 (the plugin still pins 1.0.1)
+  - **PR [#2962](https://github.com/postlund/pyatv/pull/2962):** HomePod Mini (2nd generation) recognised
+  - **PR [#2952](https://github.com/postlund/pyatv/pull/2952):** Apple HomeView recognised, with remote control once paired
+  - **PR [#2961](https://github.com/postlund/pyatv/pull/2961):** with debug logging on, closing a connection logs how long ago the device last sent anything
+
+---
+
+## 1.8.8 — 2026-11-14
+
+- pyatv `0.18.0.post2`: **Apple TV 4K (4th generation)** (`AppleTV18,1`) recognised – PR [#2949](https://github.com/postlund/pyatv/pull/2949)
+
+---
+
+## 1.8.7 — 2026-11-13
+
+- **Fix: connection constantly dropping and reconnecting after re-pairing.** Stopping a device during start-up could leave an orphaned connection running in the background. It fought with the new connection, and each knocked the other off in a loop. Old connections now always shut down properly, and a device can only ever have one connection
+- **Switched pyatv to a maintained fork.** Upstream pyatv has had no commits since v0.18.0 (19 June 2026). The plugin now installs [Ghawken/pyatv – `indigo` branch](https://github.com/Ghawken/pyatv/tree/indigo): upstream 0.18.0 plus pending upstream fixes, all passing pyatv's test suite. Highlights:
+  - **PR [#2894](https://github.com/postlund/pyatv/pull/2894):** AirPlay PIN pairing fixed on tvOS 27 (the PIN now appears on screen)
+  - **PR [#2920](https://github.com/postlund/pyatv/pull/2920):** pairing errors are reported immediately instead of hanging
+  - **PR [#2945](https://github.com/postlund/pyatv/pull/2945):** failed connection attempts no longer leave connections open
+  - **PRs [#2911](https://github.com/postlund/pyatv/pull/2911), [#2930](https://github.com/postlund/pyatv/pull/2930), [#2936](https://github.com/postlund/pyatv/pull/2936), [#2926](https://github.com/postlund/pyatv/pull/2926), [#2931](https://github.com/postlund/pyatv/pull/2931):** more reliable discovery, including by-IP scans and multi-VLAN / mDNS-reflector networks
+  - **PRs [#2897](https://github.com/postlund/pyatv/pull/2897), [#2935](https://github.com/postlund/pyatv/pull/2935), [#2917](https://github.com/postlund/pyatv/pull/2917), [#2850](https://github.com/postlund/pyatv/pull/2850), [#2942](https://github.com/postlund/pyatv/pull/2942), [#2939](https://github.com/postlund/pyatv/pull/2939), [#2924](https://github.com/postlund/pyatv/pull/2924):** playback position NaN, bogus volume updates, HomePod stereo-pair power, audio streaming deadlock, AirPlay feature parsing, Companion and authentication error handling
+  - Full list: [`INDIGO_FORK.md`](https://github.com/Ghawken/pyatv/blob/indigo/INDIGO_FORK.md)
+
+---
+
+## 1.8.6 — 2026-11-13
+
+- **New Reset Device button** in Edit Device Settings, for replacing an Apple TV (e.g. a new unit on the same IP). It stops the current connection and clears the saved pairing credentials, identifier and MAC (it keeps the IP address). It also removes the old Apple TV's entry from `pyatv_storage.conf`
+- **Start Connection** now pairs with whatever Apple TV is at the device's IP after a reset
+- A log message now explains when no matching Apple TV is found (previously it failed silently)
+
+---
+
+## 1.8.5 — 2026-09-20
+
+- pyatv updated to the official `0.18.0` release (replacing the master-HEAD pin from 1.8.1)
+- Fix `cryptography` failing to build on Intel Macs: Intel uses `cryptography<49`, Apple Silicon uses `49`
+- Library updates
+
+---
+
 ## 1.8.1 — 2026-06-19
 
 - Fix power state and push updates broken on tvOS 26 by pinning pyatv to master HEAD (commit `00b3820b`)

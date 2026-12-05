@@ -14,6 +14,7 @@ The plugin exposes a single device type: **AppleTV Device** (Indigo relay). It r
 |---|---|
 | **Start Connection** | Initiates the pairing / connection process. Watch the Indigo Event Log for instructions |
 | **Force Connection to this IP** | Re-pairs using the device's current IP address, overriding a stale stored identifier. Use this after tvOS 18+ updates that reassign device MAC addresses |
+| **Reset Device** | Use when the Apple TV has been **replaced**, e.g. a new unit on the same IP. Stops the current connection and clears the saved pairing credentials, identifier, MAC and model. It keeps the IP address and removes the old Apple TV's saved pairing data. Then press **Start Connection**, enter the PIN, and **Save**. See [Troubleshooting](Troubleshooting#replaced-an-apple-tv--new-unit-not-recognised) |
 | PinCode | Enter the 4-digit code displayed on the Apple TV screen during pairing |
 | **Submit PinCode** | Sends the entered PIN to complete AirPlay pairing |
 

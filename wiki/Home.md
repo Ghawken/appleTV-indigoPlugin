@@ -4,6 +4,8 @@
 
 Control and monitor Apple TVs, HomePods, and AirPlay 2 speakers from [Indigo](https://www.indigodomo.com) home automation. Devices connect over your local network using the open-source [pyatv](https://pyatv.dev) library and maintain a persistent push-update connection — no polling, no delays.
 
+> **New in 1.8.9: major fix for tvOS 27.2.** On tvOS 27.2, apps showed as idle with no app name even while playing. Update to 1.8.9; no re-pairing needed. See the [Changelog](Changelog).
+
 ## What it does
 
 - **Real-time state** — play/pause/power changes appear in Indigo the instant they happen on the device
@@ -17,8 +19,8 @@ Control and monitor Apple TVs, HomePods, and AirPlay 2 speakers from [Indigo](ht
 
 | Device type | Remote control | Push state updates | TTS playback |
 |---|---|---|---|
-| Apple TV (4K, HD) | ✅ | ✅ | — |
-| HomePod / HomePod mini | ✅ | ✅ | ✅ |
+| Apple TV (4K incl. 4th gen, HD) | ✅ | ✅ | — |
+| HomePod / HomePod mini (incl. 2nd gen) | ✅ | ✅ | ✅ |
 | AirPlay 2 speakers (Sonos, etc.) | Stream only | — | ✅ |
 
 ## Quick start

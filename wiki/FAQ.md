@@ -80,6 +80,24 @@ iOS/tvOS 18 can reassign device MAC addresses. Use **Force Connection to this IP
 
 ---
 
+**Q: I replaced my Apple TV with a new one. How do I move the Indigo device over?**
+
+Open the device → **Edit Device Settings** → press **Reset Device**, then **Start Connection**, enter the PIN, and **Save**. Your device, its name and the triggers that use it are all kept. Only the pairing is replaced. Requires 1.8.6+.
+
+---
+
+**Q: After updating to tvOS 27.2 the app name is blank and play state is always Idle.**
+
+Update the plugin to **1.8.9 or later**. tvOS 27.2 changed how Apple TVs report the active app, and 1.8.9 includes the pyatv fix. See [Troubleshooting](Troubleshooting#tvos-272--app-and-play-state-always-blank--idle).
+
+---
+
+**Q: Why does the plugin use its own pyatv build instead of the official release?**
+
+Upstream pyatv hasn't had a commit since v0.18.0 (19 June 2026), while important fixes (tvOS 27 pairing, tvOS 27.2 now-playing, new Apple TV 4K and HomePod Mini models) wait as unmerged pull requests. The [Ghawken/pyatv `indigo` branch](https://github.com/Ghawken/pyatv/tree/indigo) is the official 0.18.0 plus those fixes, all passing pyatv's full test suite. The list is in [`INDIGO_FORK.md`](https://github.com/Ghawken/pyatv/blob/indigo/INDIGO_FORK.md). The plugin will return to the official package if upstream starts releasing again.
+
+---
+
 ## Artwork & images
 
 **Q: Where are artwork and progress bar files saved?**

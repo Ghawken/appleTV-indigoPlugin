@@ -9,7 +9,7 @@
 | Indigo | 2023.2 (API 3.4) |
 | macOS | Ventura or later recommended |
 | Network | Apple TV / HomePod on the same local network segment as the Indigo server |
-| Internet | Not required — all communication is local LAN only |
+| Internet | Needed once, when Indigo installs the plugin's libraries (first run and after upgrades). Device communication is local LAN only |
 
 ## Install
 
@@ -17,7 +17,9 @@
 2. Double-click the `appleTV.indigoPlugin` bundle
 3. Indigo will prompt you to install — confirm
 
-All required Python libraries (pyatv, Pillow, ffmpeg) are bundled. No manual `pip install` is needed.
+Indigo installs the required Python libraries automatically from the plugin's `requirements.txt` the first time the plugin starts, and again after upgrades. No manual `pip install` is needed.
+
+> **pyatv comes from GitHub.** Since 1.8.7 the plugin uses a maintained pyatv build ([Ghawken/pyatv – `indigo`](https://github.com/Ghawken/pyatv/tree/indigo)) with fixes for tvOS 27 and newer hardware that upstream hasn't released yet. pip fetches it from GitHub using `git`. If the Event Log shows the pyatv install failing to clone from GitHub, install Apple's Command Line Tools once (`xcode-select --install` in Terminal) and restart the plugin.
 
 > **macOS quarantine note** — on a fresh install, macOS may quarantine the bundled ffmpeg binary used for text-to-speech. If Speak Announcement actions fail, run this once in Terminal (adjust the path to match your Indigo version):
 > ```bash
@@ -57,6 +59,8 @@ Credentials are stored in the Indigo device properties and survive plugin restar
 > **HomePods:** Simply press Start Connection, wait for the log to confirm success, then Save.
 
 > **Force Connection button:** If a tvOS / macOS update changed the device's MAC address (common after iOS/tvOS 18+), use this button to re-pair against the current IP address even if the stored identifier no longer matches.
+
+> **Reset Device button (1.8.6+):** If you **replace** an Apple TV with a new unit, press **Reset Device**, then **Start Connection**, enter the PIN, and **Save**. See [Troubleshooting](Troubleshooting#replaced-an-apple-tv--new-unit-not-recognised).
 
 ## Upgrading
 

@@ -44,7 +44,9 @@ For confirmed bugs or feature requests:
 
 ## pyatv library
 
-This plugin is built on [pyatv](https://pyatv.dev) by postlund. For questions about specific device behaviour, protocol limitations, or supported features, the [pyatv FAQ](https://pyatv.dev/support/faq/) and [pyatv GitHub](https://github.com/postlund/pyatv) are useful references.
+This plugin is built on [pyatv](https://pyatv.dev) by postlund. Since 1.8.7 it installs pyatv from [Ghawken/pyatv – `indigo` branch](https://github.com/Ghawken/pyatv/tree/indigo): the official 0.18.0 plus pending upstream fixes (see [`INDIGO_FORK.md`](https://github.com/Ghawken/pyatv/blob/indigo/INDIGO_FORK.md)). Report plugin problems here rather than to upstream pyatv.
+
+For questions about specific device behaviour, protocol limitations, or supported features, the [pyatv FAQ](https://pyatv.dev/support/faq/) and [pyatv GitHub](https://github.com/postlund/pyatv) are useful references.
 
 ---
 
